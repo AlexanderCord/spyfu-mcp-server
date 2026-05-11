@@ -29,7 +29,8 @@ def test_live_domain_stats(api):
 def test_live_top_competitors(api):
     result = api.top_ppc_competitors("getyourguide.com")
     assert "error" not in result
-    assert "ppcCompetitors" in result
+    assert "results" in result
+    assert len(result["results"]) > 0
 
 
 def test_live_related_keywords(api):
